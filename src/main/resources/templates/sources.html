@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head}"></head>
+<body><header th:replace="~{fragments :: header}"></header><main id="main">
+<section class="page-banner"><div class="shell"><h1>展陈出处</h1><p>查阅校史报道、馆藏资料与原始图片页。</p></div></section>
+<div class="shell section"><ul class="source-list
+"><li th:each="s : ${sources}"><div><a th:href="${s.url}" th:text="${s.title}" target="_blank" rel="noopener noreferrer"></a><p th:text="${s.note}"></p></div><span th:text="${s.organization}"></span></li></ul></div>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

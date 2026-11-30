@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head}"></head>
+<body><header th:replace="~{fragments :: header}"></header><main id="main" class="auth-main">
+<section class="auth-panel"><p class="eyebrow">我的展馆</p><h1 th:text="${pageTitle}"></h1><p>收藏史料，留下你对校史的读记。</p>
+<p class="notice error" th:if="${error != null or param.error != null}" th:text="${error != null ? error : '用户名或密码不匹配。'}"></p>
+<p class="notice" th:if="${param.registered != null}">账户已创建，请登录。</p>
+<form method="post" th:action="${signup ? '/register' : '/login'}">
+<label>用户名<input name="username" autocomplete="username" maxlength="32" minlength="4" required></label>
+<label th:if="${signup}">昵称<input name="nickname" minlength="2" maxlength="50" required></label>
+<label>密码<input name="password" type="password" th:autocomplete="${signup ? 'new-password' : 'current-password'}" required></label>
+<button class="button" type="submit" th:text="${signup ? '创建账户' : '登录'}"></button>
+</form>
+<p th:if="${signup}">已有账户？ <a class="text-link" href="/login">登录</a></p>
+<p th:unless="${signup}">第一次使用？ <a class="text-link" href="/register">创建账户</a></p>
+</section></main><footer th:replace="~{fragments :: footer}"></footer></body></html>

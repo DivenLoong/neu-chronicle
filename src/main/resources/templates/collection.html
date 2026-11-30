@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+<section class="page-banner" th:classappend="${kind == 'image' ? 'photo-banner' : (kind == 'person' ? 'person-banner' : '')}"><div class="shell"><h1 th:text="${pageTitle}"></h1>
+<p th:switch="${kind}"><span th:case="'image'">历史照片、馆藏展品与校园实景。点击影像查看大图与出处。</span><span th:case="'hall'">沿着五条线索阅读百年东大。</span><span th:case="'place'">从北陵、战时旧址到南湖与浑南。</span><span th:case="'person'">顺着人物的经历，读他们与这所学校的联系。</span><span th:case="*">按年代、类别或关键词查阅校史。</span></p></div></section>
+<div class="shell section">
+  <form class="filter" method="get" th:if="${kind != 'hall'}" th:action="${route}">
+    <label>关键词<input name="q" th:value="${q}" placeholder="输入名称或故事关键词"></label>
+    <label>类别<select name="category"><option value="">全部类别</option><option th:each="c : ${categories}" th:value="${c}" th:text="${c}" th:selected="${selectedCategory == c}"></option></select></label>
+    <label th:if="${kind == 'event'}">年份<input name="year" type="number" min="1921" max="2200" th:value="${selectedYear}"></label>
+    <button class="button" type="submit">查找</button><a th:href="${route}">重置</a>
+  </form>
+  <p th:if="${items.isEmpty()}" class="empty">没有匹配的档案。请调整检索条件。</p>
+  <div class="portrait-index" th:if="${kind == 'person'}">
+    <article class="portrait-entry" th:each="person : ${items}">
+      <a th:href="@{/story/{slug}(slug=${person.slug})}" class="portrait-photo" th:if="${person.thumbnail != null}" tabindex="-1" aria-hidden="true">
+        <img th:src="@{/media/{name}(name=${person.thumbnail})}" alt="" loading="lazy" decoding="async">
+      </a>
+      <div class="portrait-entry-text">
+        <p class="entry-category" th:text="${person.category}"></p>
+        <h2><a th:href="@{/story/{slug}(slug=${person.slug})}" th:text="${person.title}"></a></h2>
+        <p th:text="${person.body}"></p>
+      </div>
+    </article>
+  </div>
+  <div th:if="${kind != 'person' and kind != 'image'}" th:insert="~{fragments :: cards(${items})}"></div>
+  <th:block th:if="${kind == 'image'}"><div th:replace="~{fragments :: photoWall(${items})}"></div><dialog th:replace="~{fragments :: lightbox}"></dialog></th:block>
+</div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body></html>
+
+

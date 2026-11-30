@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head}"></head><body th:class="${'kind-'+item.kind}"><header th:replace="~{fragments :: header}"></header>
+<main id="main" class="story-page">
+<section class="story-mast"><div class="shell story-mast-grid" th:classappend="${item.filename == null ? 'no-photo' : ''}"><div class="story-heading">
+  <p class="story-meta"><span th:text="${kindLabel}"></span><span th:text="${item.category}"></span></p>
+  <h1 th:text="${item.title}"></h1>
+  <p class="story-date" th:unless="${item.date_label.isEmpty()}" th:text="${item.date_label}"></p>
+  <a class="read-start" href="#reading">阅读正文 <span aria-hidden="true">↓</span></a>
+</div>
+<figure class="story-plate" th:if="${item.filename != null}">
+  <a th:href="@{/media/{name}(name=${item.filename})}" th:attr="data-src=@{/media/{name}(name=${item.filename})},data-title=${item.media_title},data-credit=${item.credit},data-source=${item.media_url},data-story=@{/story/{slug}(slug=${item.slug})}" data-lightbox>
+  <img th:src="@{/media/{name}(name=${item.filename})}" th:alt="${item.media_title}" th:width="${item.width_px}" th:height="${item.height_px}" fetchpriority="high"></a>
+  <figcaption th:replace="~{fragments :: credit(${item})}"></figcaption>
+</figure></div></section>
+<div class="shell section reading-layout">
+  <aside class="reading-index"><details class="reading-toc" data-reading-toc><summary>档案目录</summary><nav aria-label="档案目录"><a th:each="s : ${sections}" th:href="${'#section-'+s.ordinal_no}" th:text="${s.heading}"></a><a th:unless="${lifeEvents.isEmpty()}" href="#life-events">与东大相关的年表</a><a th:unless="${related.isEmpty()}" href="#related">相关档案</a><a th:unless="${sources.isEmpty()}" href="#sources">史料出处</a><a href="#participate">参观留言</a></nav></details></aside>
+  <article id="reading" class="reading-body">
+    <div class="reading-lead"><p class="lead" th:text="${item.body}"></p></div>
+    <section class="reading-section" th:each="s : ${sections}" th:id="${'section-'+s.ordinal_no}">
+      <h2 th:text="${s.heading}"></h2>
+      <div class="section-copy">
+        <p th:each="paragraph : ${s.paragraphs}" th:text="${paragraph}"></p>
+      </div>
+      <figure th:if="${s.filename != null}" class="inline-plate"><a th:href="@{/media/{name}(name=${s.filename})}" th:attr="data-src=@{/media/{name}(name=${s.filename})},data-title=${s.media_title},data-credit=${s.credit},data-source=${s.media_url},data-story=@{/story/{slug}(slug=${item.slug})}" data-lightbox><img th:src="@{/media/{name}(name=${s.filename})}" th:width="${s.width_px}" th:height="${s.height_px}" th:alt="${s.media_title}" loading="lazy"></a><figcaption th:replace="~{fragments :: credit(${s})}"></figcaption></figure>
+      <a class="inline-source" th:href="${s.source_url}" th:text="${'本节出处 · '+s.source_title}" target="_blank" rel="noopener noreferrer"></a>
+    </section>
+    <section class="life-events" id="life-events" th:unless="${lifeEvents.isEmpty()}"><h2>与东大相关的年表</h2><ol>
+      <li th:each="event : ${lifeEvents}"><time th:text="${event.date_label}"></time><a th:href="@{/story/{slug}(slug=${event.slug})}" th:text="${event.title}"></a></li>
+    </ol></section>
+    <section id="related" class="related-section" th:unless="${related.isEmpty()}"><h2>相关档案</h2><ul class="source-list"><li th:each="r : ${related}"><a th:href="@{/story/{slug}(slug=${r.slug})}" th:text="${r.title}"></a><a class="relationship-source" th:href="${r.evidence_url}" th:text="${r.label}" target="_blank" rel="noopener noreferrer"></a></li></ul></section>
+    <section th:replace="~{fragments :: references(${sources})}"></section>
+    <section th:replace="~{fragments :: interaction(${item},${remarks},${saved})}"></section>
+  </article>
+</div>
+<dialog th:replace="~{fragments :: lightbox}"></dialog>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>
+
+
+
+
+
+

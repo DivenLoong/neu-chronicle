@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head}"></head>
+<body><header th:replace="~{fragments :: header}"></header>
+<main id="main">
+<section class="page-banner"><div class="shell"><h1>校史关系图谱</h1><p>搜索一个名字，查看人物、事件、地点和展品如何相连。</p></div></section>
+<section class="shell section" id="graph-app">
+  <form id="graph-search" class="filter"><label>查找节点<input id="graph-query" type="search" placeholder="如：张学良、北陵" list="graph-suggestions" autocomplete="off"></label><datalist id="graph-suggestions"></datalist>
+  <button class="button" type="submit">定位</button><button class="button outline" type="button" data-reset>重置视图</button><label class="check"><input type="checkbox" data-include-images>显示影像节点</label></form>
+  <div id="graph-kinds" class="pills legend" aria-label="按类别筛选"></div>
+  <div class="graph-layout"><div id="graph-canvas" aria-label="可拖动缩放的校史网络"><p class="muted">正在读取关系数据…</p></div>
+    <aside class="graph-panel" aria-live="polite"><p class="eyebrow" id="graph-label">关系详情</p><h2 id="graph-title">从一个节点开始</h2><p id="graph-body">点击节点或连线，查看史料与出处。</p><a class="text-link" id="graph-link" hidden>查看档案 ↗</a><section class="graph-trail" aria-label="探索关联路径">
+<h3>寻找关联路径</h3><p>先选一个节点作为起点，再从图中选择终点。</p>
+<button type="button" class="button outline" data-path-start disabled>设为起点</button>
+<ol data-path-output aria-live="polite"></ol></section>
+<section class="graph-neighbors" aria-label="直接关联"><h3>直接关联</h3><ul data-neighbors></ul><p data-neighbors-empty>选择节点后可查看。</p></section>
+</aside></div>
+  <p id="graph-status" class="muted" aria-live="polite"></p>
+  <details class="graph-list"><summary>以列表浏览可见节点</summary><ul id="graph-list"></ul></details>
+</section></main>
+<script th:src="@{/js/echarts.min.js}" defer></script><script th:src="@{/js/graph.js}" defer></script>
+<footer th:replace="~{fragments :: footer}"></footer></body></html>
+

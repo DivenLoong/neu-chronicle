@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head}"></head>
+<body class="home">
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <section class="portal"><div class="shell portal-grid">
+    <div class="portal-title">
+      <p class="catalog-label"><i></i> 东北大学百年校史数字展馆</p>
+      <h1>时光东大</h1>
+      <p class="portal-english" lang="en">NEU Chronicle</p>
+      <p class="portal-intro">从北陵启程，在山河间辗转。<br>照片、手迹与人的故事，记录一所大学的百年。</p>
+      <div class="portal-actions"><a class="button red" href="/timeline">沿时间轴参观 <span aria-hidden="true">↗</span></a><a class="text-link" href="/halls">浏览主题展厅</a></div>
+    </div>
+    <figure class="portal-photo"><a href="/story/image-foundation" aria-label="查看北陵校舍奠基仪式档案">
+      <img src="/media/foundation.webp" width="400" height="333" alt="1923 年北陵校舍奠基仪式参加者合影" fetchpriority="high"></a>
+      <figcaption><span><b>1923.07</b> 沈阳北陵 · 校舍奠基</span><a href="/story/image-foundation">影像出处 ↗</a></figcaption>
+    </figure>
+  </div></section>
+  <nav class="portal-eras" aria-label="按年代进入时间轴"><div class="shell era-inner">
+    <div class="era-caption"><strong>百年历程</strong><span>1923—2023</span></div>
+    <a th:each="p : ${phases}" class="era-link" th:href="@{/timeline(phase=${p.slug})}"><span th:text="${p.date_label}"></span><strong th:text="${p.title}"></strong></a>
+  </div></nav>
+  <section class="shell section origin-spread" aria-labelledby="origin-title">
+    <div class="origin-context"><p class="catalog-label"><i></i> 序章</p><h2 id="origin-title">大学如何<br>在东北开办</h2>
+      <p>1923 年，东北大学在奉天开办。文法与理工先在两处设课，北陵校舍随后动工。读校印、建校照片和早期课堂，看看一所大学如何从筹议走向校园。</p>
+      <a class="text-link" href="/story/founding">阅读建校档案</a>
+    </div>
+    <ol class="folio-index"><li th:each="m : ${milestones}"><a th:href="@{/story/{slug}(slug=${m.slug})}"><span th:text="${m.sort_year}"></span><strong th:text="${m.title}"></strong><span aria-hidden="true">↗</span></a></li></ol>
+  </section>
+  <section class="shell home-remarks" aria-labelledby="home-remarks-title" th:unless="${recentRemarks.isEmpty()}">
+    <h2 id="home-remarks-title">最近的参观留言</h2>
+    <ul>
+      <li th:each="r : ${recentRemarks}">
+        <div class="remark-byline">
+          <strong th:text="${r.nickname}"></strong>
+          <small class="demo-label" th:if="${r.demo_account}">演示访客</small>
+          <time th:attr="datetime=${#dates.format(r.created_at,'yyyy-MM-dd')}" th:text="${#dates.format(r.created_at,'MM-dd')}"></time>
+        </div>
+        <p th:text="${#strings.abbreviate(r.body,96)}"></p>
+        <a class="text-link" th:href="@{/story/{slug}(slug=${r.slug})}+'#participate'" th:text="${r.title}"></a>
+      </li>
+    </ul>
+  </section>
+  <section class="section dark-gallery"><div class="shell">
+    <div class="section-line"><div><p class="catalog-label"><i></i> 专题展览</p><h2>六间展厅</h2></div><a class="text-link" href="/halls">浏览全部展厅</a></div>
+    <div class="gallery-strip">
+      <a th:each="h,n : ${halls}" th:href="@{/story/{slug}(slug=${h.slug})}" class="gallery-tile">
+        <img th:if="${h.thumbnail != null}" th:src="@{/media/{name}(name=${h.thumbnail})}" alt="" loading="lazy" decoding="async">
+        <span><small th:text="${#numbers.formatInteger(n.count,2)+' / '+h.date_label}"></small><strong th:text="${h.title}"></strong></span>
+      </a>
+    </div>
+  </div></section>
+  <section class="shell section portrait-section">
+    <div class="section-line"><div><p class="catalog-label"><i></i> 人物志</p><h2>塑造东大的人</h2></div><a class="text-link" href="/people">浏览人物志</a></div>
+    <div th:replace="~{fragments :: cards(${people})}"></div>
+  </section>
+  <section class="shell section frames-section">
+    <div class="section-line"><h2>档案里的三个瞬间</h2><a class="text-link" href="/archive">进入影像档案馆</a></div>
+    <div class="frame-grid"><figure th:each="f : ${frames}"><a th:href="@{/story/{slug}(slug=${f.slug})}"><img th:src="@{/media/{name}(name=${f.thumbnail})}" th:alt="${f.title}" loading="lazy"></a><figcaption th:text="${f.title}"></figcaption></figure></div>
+  </section>
+  <section class="campus-callout">
+    <img src="/media/hunnan-wide.webp" alt="浑南校区建筑群" width="1080" height="720" loading="lazy">
+    <div class="shell"><p class="catalog-label"><i></i> 四季东大</p><h2>再看一眼校园</h2><p>在季节之间漫步，从南湖校门的两张照片读校园的变化。</p><a class="button light" href="/campus">走进校园光影</a></div>
+  </section>
+  <section class="shell section onward"><article><h2>沿着关系读校史</h2><p>输入一个名字，看看它与哪些事件、地点和档案相连。</p><a class="text-link" href="/graph">打开关系图谱</a></article><article><h2>收藏你的参观路线</h2><p>把感兴趣的照片、人物与故事收进自己的收藏夹。</p><a class="text-link" th:href="${currentUser == null ? '/register' : '/account'}" th:text="${currentUser == null ? '创建展馆账户' : '打开我的展馆'}"></a></article></section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body></html>
+

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head}"></head>
+<body><header th:replace="~{fragments :: header}"></header><main id="main">
+<section class="page-banner"><div class="shell"><h1>展馆管理</h1><p>编排展厅、维护出处与关系，审核参观留言。</p></div></section>
+<div class="shell section">
+<div class="admin-stats"><span th:text="${'已发布 '+counts.publication}"></span><span th:text="${'影像 '+counts.image_count}"></span><span th:text="${'待审核 '+counts.pending}"></span><span th:text="${'用户 '+counts.member_count}"></span></div>
+<nav class="pills" aria-label="管理模块">
+<a th:each="nav : ${ { {'content','展陈内容'}, {'sources','资料来源'}, {'relations','图谱关系'}, {'media','图片资源'}, {'comments','留言审核'}, {'members','用户'} } }"
+   th:href="@{/admin(tab=${nav[0]})}" th:classappend="${tab == nav[0] ? ' active' : ''}" th:text="${nav[1]}"></a>
+</nav>
+<p class="notice" th:if="${message != null}" th:text="${message}"></p><p class="notice error" th:if="${error != null}" th:text="${error}"></p>
+<form method="get" action="/admin" class="filter" th:if="${tab == 'content'}"><input type="hidden" name="tab" value="content"><label>内容类型
+<select name="kind"><option value="">全部</option><option th:each="k : ${kinds}" th:value="${k.key}" th:text="${k.value}" th:selected="${kind == k.key}"></option></select>
+</label><button type="submit" class="button outline">筛选</button></form>
+<form class="filter admin-search" action="/admin"><input type="hidden" name="tab" th:value="${tab}"><input type="hidden" name="kind" th:value="${kind}"><label>检索记录<input type="search" name="q" th:value="${q}" maxlength="80"></label><button class="button outline">检索</button></form>
+<div th:class="${tab == 'members' or tab == 'comments' ? '' : 'admin-wrap'}">
+<div class="admin-list">
+<p th:if="${rows.isEmpty()}">目前没有记录。</p>
+<table th:unless="${rows.isEmpty()}"><thead><tr><th>记录</th><th>状态或类别</th><th>操作</th></tr></thead><tbody>
+<tr th:each="r : ${rows}"><td th:switch="${tab}">
+  <div th:case="'content'"><strong th:text="${r.title}"></strong><br><small th:text="${r.slug}"></small></div>
+  <div th:case="'relations'"><strong th:text="${r.label}"></strong><br><small th:text="${r.from_slug+' → '+r.to_slug}"></small></div>
+  <div th:case="'comments'"><strong th:text="${r.title+' / '+r.username}"></strong><p th:text="${r.body}"></p></div>
+  <div th:case="'members'"><strong th:text="${r.nickname}"></strong><br><small th:text="${r.username}"></small></div>
+  <div th:case="*"><strong th:text="${r.title}"></strong><br><small th:text="${r.id}"></small></div>
+</td><td th:switch="${tab}">
+  <span th:case="'content'" th:text="${kinds[r.kind]+' / '+(r.published ? '已发布' : '草稿')}"></span>
+  <span th:case="'comments'" th:text="${r.moderation == 'PENDING' ? '待审核' : (r.moderation == 'APPROVED' ? '已通过' : '已拒绝')}"></span>
+  <span th:case="'members'" th:text="${r.role_name == 'ADMIN' ? '管理员' : (r.enabled ? '正常' : '已停用')}"></span>
+  <span th:case="'sources'" th:text="${r.organization}"></span><span th:case="'media'" th:text="${r.category}"></span>
+  <span th:case="*" th:text="${r.source_id}"></span>
+</td><td>
+  <form th:if="${tab == 'comments'}" th:action="@{/admin/comments/{id}/review(id=${r.id})}" method="post">
+    <button name="action" value="APPROVED">通过</button><button name="action" value="REJECTED">拒绝</button><button name="action" value="PENDING">撤回到待审</button>
+  </form>
+  <th:block th:if="${tab != 'comments' and tab != 'members'}">
+    <a th:href="@{/admin(tab=${tab},kind=${kind},edit=${tab == 'content' ? r.slug : r.id})}">编辑</a>
+    <form th:action="@{/admin/{tab}/{key}/delete(tab=${tab},key=${tab == 'content' ? r.slug : r.id})}" method="post"><button type="submit">删除</button></form>
+  </th:block>
+  <form th:if="${tab == 'members' and r.role_name == 'USER'}" method="post" th:action="@{/admin/members/{id}/status(id=${r.id})}"><button name="enabled" th:value="${!r.enabled}" th:text="${r.enabled ? '停用账号' : '恢复账号'}"></button></form>
+</td></tr></tbody></table>
+</div>
+<div class="admin-form" th:if="${tab != 'comments' and tab != 'members'}">
+<h2 th:text="${form.containsKey('id') ? '编辑记录' : '添加记录'}"></h2>
+<form th:if="${tab == 'content'}" th:action="@{/admin/content/save}" method="post">
+  <label>档案编号<input name="slug" pattern="[a-z0-9][a-z0-9-]*" maxlength="110" th:value="${form['slug']}" th:readonly="${form['slug'] != null}" required></label>
+  <label>类型<select name="kind"><option th:each="k : ${kinds}" th:value="${k.key}" th:text="${k.value}" th:selected="${form['kind'] == k.key}"></option></select></label>
+  <label>标题<input name="title" maxlength="220" th:value="${form['title']}" required></label>
+  <label>类别或副标题<input name="category" maxlength="80" th:value="${form['category']}" required></label>
+  <label>排序年<input name="sort_year" type="number" min="1800" max="2200" th:value="${form['sort_year']}"></label>
+  <label>展示日期或地点<input name="date_label" maxlength="80" th:value="${form['date_label']}"></label>
+  <label>正文<textarea name="body" rows="6" maxlength="20000" th:text="${form['body']}" required></textarea></label>
+  <label>题图<select name="media_id"><option value="">无</option><option th:each="m : ${lookupMedia}" th:value="${m.id}" th:text="${m.title}" th:selected="${form['media_id'] == m.id}"></option></select></label>
+  <label>来源编号（逗号分隔）<input name="references" th:value="${form['references']}" placeholder="例如 charter, early"></label>
+  <details><summary>查找来源编号</summary><p th:each="s : ${lookupSources}" th:text="${s.id+' / '+s.title}"></p></details>
+  <label>展厅章节编号（依次用逗号分隔）<input name="chapters" th:value="${form['chapters']}" placeholder="例如 founding, beiling"></label>
+  <label class="check"><input type="checkbox" name="published" value="true" th:checked="${form['published'] == true}">对外发布</label>
+  <button class="button" type="submit">保存内容</button>
+</form>
+<form th:if="${tab == 'sources'}" th:action="@{/admin/sources/save}" method="post">
+  <label>编号<input name="id" pattern="[a-z0-9][a-z0-9-]*" th:value="${form['id']}" th:readonly="${form['id'] != null}" required></label>
+  <label>标题<input name="title" maxlength="240" th:value="${form['title']}" required></label>
+  <label>发布机构<input name="organization" maxlength="180" th:value="${form['organization']}" required></label>
+  <label>原始网址<input type="url" name="url" maxlength="800" th:value="${form['url']}" required></label>
+  <label>发布日期<input name="publication_date" maxlength="24" th:value="${form['publication_date']}"></label>
+  <label>访问日期<input name="accessed_on" maxlength="24" th:value="${form['accessed_on']}"></label>
+  <label>证据说明<textarea name="note" maxlength="900" th:text="${form['note']}"></textarea></label>
+  <button class="button" type="submit">保存来源</button>
+</form>
+<form th:if="${tab == 'relations'}" th:action="@{/admin/relations/save}" method="post">
+  <input type="hidden" name="id" th:value="${form['id']}">
+  <label>起点<select name="from_slug"><option th:each="c : ${lookupContent}" th:value="${c.slug}" th:text="${c.title}" th:selected="${form['from_slug'] == c.slug}"></option></select></label>
+  <label>终点<select name="to_slug"><option th:each="c : ${lookupContent}" th:value="${c.slug}" th:text="${c.title}" th:selected="${form['to_slug'] == c.slug}"></option></select></label>
+  <label>关系描述<input name="label" maxlength="120" th:value="${form['label']}" required></label>
+  <label>证据来源<select name="source_id"><option th:each="s : ${lookupSources}" th:value="${s.id}" th:text="${s.title}" th:selected="${form['source_id'] == s.id}"></option></select></label>
+  <button class="button" type="submit">保存关系</button>
+</form>
+<form th:if="${tab == 'media'}" th:action="@{/admin/media/save}" method="post" enctype="multipart/form-data">
+  <label>图片编号<input name="id" pattern="[a-z0-9][a-z0-9-]*" th:value="${form['id']}" th:readonly="${form['id'] != null}" required></label>
+  <label>标题<input name="title" maxlength="220" th:value="${form['title']}" required></label>
+  <label>类别<input name="category" maxlength="40" th:value="${form['category']}" required></label>
+  <label>拍摄年<input type="number" min="1800" max="2200" name="display_year" th:value="${form['display_year']}"></label>
+  <label>作者或来源机构<input name="credit" maxlength="240" th:value="${form['credit']}" required></label>
+  <label>许可标记<input name="license_label" maxlength="180" th:value="${form['license_label']}" required></label>
+  <label>图片出处<select name="source_id"><option th:each="s : ${lookupSources}" th:value="${s.id}" th:text="${s.title}" th:selected="${form['source_id'] == s.id}"></option></select></label>
+  <label>JPEG 或 PNG，最大 5 MB<input type="file" name="file" accept="image/jpeg,image/png"></label>
+  <button class="button" type="submit">保存图片</button>
+</form>
+<p><a th:href="@{/admin(tab=${tab},kind=${kind})}">清空表单</a></p>
+<section class="admin-sections" th:if="${tab == 'content' and form.containsKey('id')}"><h3>正文分节</h3>
+<datalist id="source-list"><option th:each="s : ${lookupSources}" th:value="${s.id}" th:label="${s.title}"></option></datalist>
+<datalist id="media-list"><option th:each="m : ${lookupMedia}" th:value="${m.id}" th:label="${m.title}"></option></datalist>
+<details th:each="section : ${sections}"><summary th:text="${section.ordinal_no+' / '+section.heading}"></summary>
+<form method="post" th:action="@{/admin/sections/{slug}(slug=${form.slug})}">
+<input type="hidden" name="ordinal" th:value="${section.ordinal_no}"><label>标题<input name="heading" maxlength="150" th:value="${section.heading}" required></label>
+<label>正文<textarea name="body" rows="6" maxlength="20000" th:text="${section.body}" required></textarea></label>
+<label>出处编号<input name="source" list="source-list" th:value="${section.source_id}" required></label>
+<label>图像编号<input name="media" list="media-list" th:value="${section.media_id}"></label>
+<button class="button">保存章节</button><button class="button outline" name="delete" value="true" type="submit" formnovalidate>移除章节</button>
+</form></details>
+<details><summary>新增章节</summary><form method="post" th:action="@{/admin/sections/{slug}(slug=${form.slug})}">
+<label>章节序号（已存在时更新）<input name="ordinal" type="number" min="1" max="99" required></label>
+<label>标题<input name="heading" maxlength="150" required></label><label>正文<textarea name="body" rows="6" maxlength="20000" required></textarea></label>
+<label>出处编号<input name="source" list="source-list" required></label><label>图像编号<input name="media" list="media-list"></label><button class="button">保存章节</button>
+</form></details></section>
+</div></div>
+</div></main><footer th:replace="~{fragments :: footer}"></footer></body></html>
+
+
+

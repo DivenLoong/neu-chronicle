@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head}"></head>
+<body><header th:replace="~{fragments :: header}"></header><main id="main">
+<section class="page-banner member-banner"><div class="shell"><p class="catalog-label">我的展馆</p><h1 th:text="${member.nickname}"></h1><p th:text="${favoriteTotal+' 件收藏　/　'+albums.size()+' 个收藏夹　/　'+comments.size()+' 条留言'}"></p></div></section>
+<div class="shell section account-grid">
+  <aside class="account-profile">
+    <h2>个人资料</h2><p class="muted remark-byline"><span th:text="${'@'+member.username}"></span><small class="demo-label" th:if="${member.demo_account}">演示访客</small></p>
+    <form method="post" th:action="@{/account/profile}"><label>展馆昵称<input name="nickname" th:value="${member.nickname}" minlength="2" maxlength="50" required></label><button class="button" type="submit">保存昵称</button></form>
+    <nav class="account-links" aria-label="我的展馆导航"><a href="#albums">收藏夹</a><a href="#saved">收藏内容</a><a href="#recent">最近浏览</a><a href="#comments">参观留言</a><a th:if="${administrator}" href="/admin">展馆管理</a></nav>
+    <form method="post" th:action="@{/logout}"><button class="button outline" type="submit">退出登录</button></form>
+  </aside>
+  <div class="account-body">
+    <p class="notice" th:if="${message}" th:text="${message}"></p><p class="notice error" th:if="${error}" th:text="${error}"></p>
+    <section id="albums"><div class="section-line"><h2>我的收藏夹</h2><a class="text-link" href="/account#saved">全部收藏</a></div>
+      <form class="album-create" method="post" th:action="@{/account/albums}"><label>新收藏夹<input name="title" maxlength="64" placeholder="例如：三台办学旧影" required></label><button class="button" type="submit">新建</button></form>
+      <div class="album-grid"><article th:each="a : ${albums}" th:classappend="${selectedAlbum == a.id ? 'current-album' : ''}">
+        <a class="album-cover" th:href="@{/account(album=${a.id})}+'#saved'">
+          <img th:if="${a.cover != null}" th:src="@{/media/{name}(name=${a.cover})}" alt="" loading="lazy"><div><strong th:text="${a.title}"></strong><span th:text="${a.item_count+' 件藏品'}"></span></div>
+        </a>
+        <details><summary>管理收藏夹</summary><form method="post" th:action="@{/account/albums/{id}/rename(id=${a.id})}"><label>新名称<input name="title" maxlength="64" th:value="${a.title}" required></label><button type="submit">改名</button></form><form method="post" th:action="@{/account/albums/{id}/delete(id=${a.id})}"><button type="submit">删除收藏夹</button><small>藏品仍保留在全部收藏。</small></form></details>
+      </article></div>
+    </section>
+    <section id="saved"><h2 th:text="${selectedAlbum == null ? '我的收藏' : '收藏夹内容'}"></h2>
+      <form class="compact-filter" method="get" action="/account#saved"><input th:if="${selectedAlbum != null}" type="hidden" name="album" th:value="${selectedAlbum}"><label>内容类型<select name="kind"><option value="">全部</option><option th:each="k : ${kinds}" th:value="${k.key}" th:selected="${k.key == kind}" th:text="${k.value}"></option></select></label><button class="button outline" type="submit">筛选</button></form>
+      <p class="empty" th:if="${favorites.isEmpty()}">这里还没有符合条件的藏品。可以从 <a href="/archive">影像档案馆</a> 开始收集。</p>
+      <div class="saved-list"><article th:each="f : ${favorites}">
+        <a th:href="@{/story/{slug}(slug=${f.slug})}" class="saved-cover" tabindex="-1" aria-hidden="true"><img th:if="${f.thumbnail != null}" th:src="@{/media/{name}(name=${f.thumbnail})}" alt="" loading="lazy"></a><div>
+          <small th:text="${kinds[f.kind]+' / '+f.category}"></small><h3><a th:href="@{/story/{slug}(slug=${f.slug})}" th:text="${f.title}"></a></h3><p th:text="${#strings.abbreviate(f.body,100)}"></p>
+          <div class="saved-actions">
+          <form th:if="${selectedAlbum == null and !albums.isEmpty()}" method="post" th:action="@{/account/album-items/{slug}(slug=${f.slug})}"><label class="sr-only" th:for="${'move-'+f.id}">选择收藏夹</label><select th:id="${'move-'+f.id}" name="album" required><option value="">选择收藏夹</option><option th:each="a : ${albums}" th:value="${a.id}" th:text="${a.title}"></option></select><button name="selected" value="true" type="submit">加入</button></form>
+          <form th:if="${selectedAlbum != null}" method="post" th:action="@{/account/album-items/{slug}(slug=${f.slug})}"><input type="hidden" name="album" th:value="${selectedAlbum}"><button name="selected" value="false" type="submit">移出收藏夹</button></form>
+          <form th:if="${selectedAlbum == null}" method="post" th:action="@{/account/favorites/{slug}/delete(slug=${f.slug})}"><button type="submit">取消收藏</button></form>
+          </div>
+        </div>
+      </article></div>
+    </section>
+    <section id="recent"><div class="section-line"><h2>最近浏览</h2><form th:unless="${recent.isEmpty()}" method="post" th:action="@{/account/history/clear}"><button class="button outline" type="submit">清除记录</button></form></div>
+      <p class="empty" th:if="${recent.isEmpty()}">登录后阅读的档案会出现在这里。</p>
+      <ul class="source-list"><li th:each="r : ${recent}"><a th:href="@{/story/{slug}(slug=${r.slug})}" th:text="${r.title}"></a>
+        <span><span th:text="${kinds[r.kind]}"></span>　<time th:attr="datetime=${#dates.format(r.viewed_at,'yyyy-MM-dd')}" th:text="${#dates.format(r.viewed_at,'MM-dd HH:mm')}"></time></span></li></ul>
+    </section>
+    <section id="comments"><h2>我的参观留言</h2><p class="empty" th:if="${comments.isEmpty()}">你还没有留下参观留言。</p>
+      <ul class="remark-list"><li th:each="c : ${comments}"><a th:if="${c.published}" th:href="@{/story/{slug}(slug=${c.slug})}+'#participate'" th:text="${c.title}"></a><strong th:unless="${c.published}" th:text="${c.title}"></strong> <small th:text="${c.moderation == 'APPROVED' ? '已公开' : (c.moderation == 'REJECTED' ? '未通过' : '待审核')}"></small><p th:text="${c.body}"></p><form method="post" th:action="@{/account/comments/{id}/delete(id=${c.id})}"><button class="button outline" type="submit">删除留言</button></form></li></ul>
+    </section>
+  </div>
+</div></main><footer th:replace="~{fragments :: footer}"></footer></body></html>

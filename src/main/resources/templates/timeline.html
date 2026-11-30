@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head}"></head>
+<body class="timeline-page">
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+<section class="timeline-mast"><div class="shell"><div><p class="catalog-label"><i></i> 校史年表</p><h1>历史长河</h1><p th:text="${activePhase == null ? '从建校筹备到百年校庆，沿着校舍、师生和学科的变化阅读东大。' : activePhase.body}"></p></div>
+<figure th:if="${eraPhoto != null and eraPhoto.thumbnail != null}"><a th:href="@{/story/{slug}(slug=${eraPhoto.slug})}"><img th:src="@{/media/{name}(name=${eraPhoto.thumbnail})}" th:alt="${eraPhoto.media_title}" th:width="${eraPhoto.width_px}" th:height="${eraPhoto.height_px}" fetchpriority="high"></a><figcaption th:text="${eraPhoto.media_title}"></figcaption></figure></div></section>
+<div class="shell section">
+  <nav class="pills timeline-phases" aria-label="历史阶段"><a href="/timeline" th:classappend="${selectedPhase.isEmpty() ? ' active' : ''}">全部</a>
+    <a th:each="p : ${phases}" th:href="@{/timeline(phase=${p.slug})}" th:classappend="${selectedPhase == p.slug ? ' active' : ''}" ><span th:text="${p.date_label}"></span><strong th:text="${p.title}"></strong></a>
+  </nav>
+  <form method="get" action="/timeline" class="filter" data-filter>
+    <input type="hidden" name="phase" th:value="${selectedPhase}">
+    <label>查找事件<input name="q" th:value="${q}" placeholder="如：北陵、三台"></label>
+    <label>类别<select name="category"><option value="">全部类别</option><option th:each="c : ${categories}" th:value="${c}" th:text="${c}" th:selected="${selectedCategory == c}"></option></select></label>
+    <label>年份<input name="year" type="number" min="1921" max="2200" placeholder="1932" th:value="${selectedYear}"></label>
+    <button class="button" type="submit">查找</button>
+    <a href="/timeline">重置</a>
+  </form>
+  <p th:if="${items.isEmpty()}" class="empty">没有匹配事件。可以清除筛选或搜索其他关键词。</p>
+  <div class="timeline-count" th:unless="${items.isEmpty()}" th:text="${items.size()+' 个历史节点'}"></div>
+  <div class="chronology">
+    <article class="chronicle-event" th:each="e : ${items}" th:id="${e.slug}" th:classappend="${#lists.contains({'founding','dec-nine','santai-move','nit','rename','centenary'},e.slug) ? ' milestone' : ''}">
+      <span class="year-mark" th:text="${e.sort_year}"></span>
+      <details th:open="${selectedYear != null or (q.isBlank() and e.slug == 'founding')} " data-event><summary><span class="event-heading" th:text="${e.title}"></span><span class="event-meta" th:text="${e.date_label+' / '+e.category}"></span></summary>
+        <div class="event-detail"><p th:text="${e.body}"></p><a th:if="${e.thumbnail != null}" th:href="@{/story/{slug}(slug=${e.slug})}"><img th:src="@{/media/{name}(name=${e.thumbnail})}" th:alt="${e.media_title}" loading="lazy"></a></div>
+        <div class="event-people" th:if="${participants.containsKey(e.slug)}"><span>相关人物</span><a th:each="person : ${participants[e.slug]}" th:href="@{/story/{slug}(slug=${person.slug})}" th:text="${person.title}"></a></div>
+        <a class="text-link" th:href="@{/story/{slug}(slug=${e.slug})}">查看史料与关联 ↗</a>
+      </details>
+    </article>
+  </div>
+</div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body></html>
+

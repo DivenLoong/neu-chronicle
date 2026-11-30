@@ -1,0 +1,282 @@
+[
+  {
+    "username": "neu_demo_hallwalk",
+    "nickname": "何明岚",
+    "historyAlbum": "会堂与建筑学系",
+    "imageAlbum": "南湖建筑影像",
+    "stories": ["hanqing","liang","architecture"],
+    "photos": ["image-nanhu-facade","image-past-present-main"],
+    "explored": ["lin","nanhu"],
+    "notes": [
+      {"slug":"hanqing","body":"以前只把会堂当约见面的地标。这页说到它的不同用途，我才留意到同一处建筑会被不同届学生记成不同的地方。","status":"APPROVED"},
+      {"slug":"liang","body":"想单独记下梁思成这一页的时间线，读完再对照早期建筑学系。单看人物生平，容易忽略当时办学的具体环境。","status":"APPROVED"},
+      {"slug":"image-nanhu-facade","body":"我点开大图才认出来广场花坛的位置。读完会堂档案再看这张，对校园建筑的距离更有概念。","status":"APPROVED"}
+    ]
+  },
+  {
+    "username": "neu_demo_opening",
+    "nickname": "黄子宁",
+    "historyAlbum": "筹建与开学",
+    "imageAlbum": "建校早期影像",
+    "stories": ["proposal","dananguan","founding"],
+    "photos": ["image-foundation","image-beiling-gate-1925"],
+    "explored": ["preparation","beiling-start"],
+    "notes": [
+      {"slug":"proposal","body":"原先以为建校就是宣布开学那一天。看过筹议、筹备和开课分开的几条年表，下次讲给别人时能把顺序说清了。","status":"APPROVED"},
+      {"slug":"dananguan","body":"一直以为最早的课也在北陵上。地点条目和建校事件对着看，这个印象终于改过来了。","status":"APPROVED"},
+      {"slug":"founding","body":"还想再核对一下最早两处校址在今天大致对应哪里。我先记下出处里列出的材料。","status":"PENDING"}
+    ]
+  },
+  {
+    "username": "neu_demo_return",
+    "nickname": "邵嘉禾",
+    "historyAlbum": "从返沈到定名",
+    "imageAlbum": "东北工学院校园旧影",
+    "stories": ["return-shenyang","shenyang-tech","nit"],
+    "photos": ["image-nanhu-build","image-nanhu-old-gate"],
+    "explored": ["nit-table","nanhu-start"],
+    "notes": [
+      {"slug":"return-shenyang","body":"我以为返沈之后学校立刻就恢复成原来的样子。顺着读下去，才看到人员和教学怎么一点一点接起来。","status":"APPROVED"},
+      {"slug":"shenyang-tech","body":"把这条和后面的定名放在同一页笔记上了。几个相近的校名总记混，现在好查多了。","status":"APPROVED"},
+      {"slug":"nit","body":"想区分沈阳工学院和东北工学院，可以从这页的时间顺序入手，再看看那张院系设置表。","status":"APPROVED"}
+    ]
+  },
+  {
+    "username": "neu_demo_student",
+    "nickname": "陆思遥",
+    "historyAlbum": "早期学生与报刊",
+    "imageAlbum": "早期校园相册",
+    "stories": ["women-admission","zhang-president","weekly"],
+    "photos": ["image-foundation","image-beiling-gate-1925"],
+    "explored": ["origin-era","architecture"],
+    "notes": [
+      {"slug":"women-admission","body":"这条年表很短，但它让我想到最早一批学生到底是怎样选专业和上课的。我想再顺着出处找一些同一时期的学生记录。","status":"APPROVED"},
+      {"slug":"zhang-president","body":"从图谱里点到这里。把任职时间和学校发展的几条年表并排读，比我原来记孤立的一行简历清楚。","status":"APPROVED"},
+      {"slug":"weekly","body":"校刊这类东西比纪念年表更接近当时的校园日常。很想看看里面学生写给谁、讨论的又是什么。","status":"APPROVED"}
+    ]
+  },
+  {
+    "username": "neu_demo_santairoad",
+    "nickname": "郑未央",
+    "historyAlbum": "从西安到三台",
+    "imageAlbum": "办学地旧照",
+    "stories": ["santai","xian","santai-move"],
+    "photos": ["image-santai-group","image-xian-gate","image-santai-gate"],
+    "explored": ["kaifeng","war-era"],
+    "notes": [
+      {"slug":"santai","body":"我以前只知道三台是迁校地点。这一页让我开始注意长时间在一座县城办学，要靠哪些具体安排维持课堂。","status":"APPROVED"},
+      {"slug":"xian","body":"把西安分校旧址和西安办学事件分别打开，地点和时间就接上了。原先看一条年表还没意识到可以沿地点读下去。","status":"APPROVED"},
+      {"slug":"image-santai-group","body":"从旧址条目点开合影，一下就有了具体的人。想再沿照片的出处找找当时的教职员名录。","status":"PENDING"}
+    ]
+  },
+  {
+    "username": "neu_demo_resistance",
+    "nickname": "邱以安",
+    "historyAlbum": "战时学人和课堂",
+    "imageAlbum": "迁校旧影",
+    "stories": ["war-era","dec-nine","move-north"],
+    "photos": ["image-xian-gate","image-santai-gate"],
+    "explored": ["peiping","santai-move"],
+    "notes": [
+      {"slug":"war-era","body":"时间轴按年代切到这一段以后，我又逐个打开地点看。几条并行的办学路线确实需要来回对照，单记迁校城市会漏掉细节。","status":"APPROVED"},
+      {"slug":"dec-nine","body":"这篇里最想多看的是学生的处境。先看东北大学迁到北平的背景，再读运动条目，时间顺序就清楚了。","status":"APPROVED"},
+      {"slug":"move-north","body":"我想把这段放进一张自己的读书路线图，再补查离开沈阳与在北平继续上课之间的材料。","status":"PENDING"}
+    ]
+  },
+  {
+    "username": "neu_demo_archives",
+    "nickname": "魏文君",
+    "historyAlbum": "校刊和院系表",
+    "imageAlbum": "档案图版",
+    "stories": ["weekly","nit-table","founding"],
+    "photos": ["image-foundation","image-beiling-gate-1925"],
+    "explored": ["nit","proposal","return-shenyang"],
+    "notes": [
+      {"slug":"weekly","body":"照片能让人看地方，校刊还能让人看当时的人关心什么。我把这件和同一时期的档案一起存了。","status":"APPROVED"},
+      {"slug":"nit-table","body":"把表格当一张照片看容易只记住版式。再按院系名字读一遍，能把定名后的教学面貌想得更具体一点。","status":"APPROVED"},
+      {"slug":"image-foundation","body":"第一眼只看见人群，放大才注意到背景里的字和旗帜。我把这张和北陵校舍开工的时间轴放在一起看了。","status":"APPROVED"}
+    ]
+  },
+  {
+    "username": "neu_demo_refound",
+    "nickname": "蒋书航",
+    "historyAlbum": "复名后的校史",
+    "imageAlbum": "校园变迁参考",
+    "stories": ["rename","gold","moe"],
+    "photos": ["image-gold-study-group","image-hunnan-wide"],
+    "explored": ["new-era","first-class"],
+    "notes": [
+      {"slug":"rename","body":"原来复名这条还可以往早期的校名变化追下去。想知道校名如何使用时，前后几页一起读更明白。","status":"APPROVED"},
+      {"slug":"gold","body":"从合并条目看到后来黄金相关的教学照片，才明白这部分校史还有自己的专业线索，值得单独收藏。","status":"APPROVED"},
+      {"slug":"moe","body":"这一条和复名、合并隔得不算远，我第一次看时把它们当成一件事。现在各把年份和动作记在了一行。","status":"APPROVED"}
+    ]
+  },
+  {
+    "username": "neu_demo_peninsula",
+    "nickname": "程子墨",
+    "historyAlbum": "秦皇岛分校沿革",
+    "imageAlbum": "两地校园风景",
+    "stories": ["qinhuangdao","qin-branch","new-era"],
+    "photos": ["image-hunnan-wide","image-nanhu-wide"],
+    "explored": ["national-key","rename"],
+    "notes": [
+      {"slug":"qinhuangdao","body":"看完校区地点页再看分院设立的日期，终于能把地点与机构沿革分开写进笔记。","status":"APPROVED"},
+      {"slug":"qin-branch","body":"从这一条转去秦皇岛分校页面，比我沿时间轴一条条找关联快。之后还想找点分校早期的影像。","status":"APPROVED"},
+      {"slug":"new-era","body":"这一阶段的主题不少。我先收藏了整体时间段，打算分别从复名和校区发展两条线再读。","status":"PENDING"}
+    ]
+  },
+  {
+    "username": "neu_demo_lakeside",
+    "nickname": "林晚晴",
+    "historyAlbum": "南湖建设经过",
+    "imageAlbum": "旧路和新校园",
+    "stories": ["nanhu-start","nanhu","hanqing"],
+    "photos": ["image-nanhu-build","image-nanhu-old-gate","image-past-present-gate"],
+    "explored": ["image-nanhu-builders","image-nanhu-facade"],
+    "notes": [
+      {"slug":"nanhu-start","body":"看到建设现场的照片才有了尺度感。先看图，再回年表确认时间，和从今天的校园地图想象完全不同。","status":"APPROVED"},
+      {"slug":"image-nanhu-build","body":"放大看才注意到地面和远处建筑的关系。我又回头找了后来南湖校区的广场照片，想看看周边的变化。","status":"APPROVED"},
+      {"slug":"image-nanhu-old-gate","body":"沿今昔对比找到这张旧照。校门本身很好认，路两侧的景象变化更大，我多拖了几次分隔线。","status":"APPROVED"}
+    ]
+  },
+  {
+    "username": "neu_demo_gardens",
+    "nickname": "方亦宁",
+    "historyAlbum": "校园散步路线",
+    "imageAlbum": "从春花到银杏",
+    "stories": ["nanhu","hunnan","hanqing"],
+    "photos": ["image-neu-spring","image-nanhu-cornel","image-neu-autumn"],
+    "explored": ["image-hunnan-library-west","image-nanhu-facade"],
+    "notes": [
+      {"slug":"image-neu-spring","body":"我先看见花枝，第二眼才看见后面的书卷雕塑。把四季页切回春天时，这张特别好认。","status":"APPROVED"},
+      {"slug":"image-nanhu-cornel","body":"以前路过何世礼教学馆没留意这里的花。图注点出了具体地点，我准备下次散步时顺便找找。","status":"APPROVED"},
+      {"slug":"image-neu-autumn","body":"比较喜欢这张的步道，因为它让我记住的是走在树下看到的样子。我把它和春天的照片放在同一个夹里了。","status":"APPROVED"}
+    ]
+  },
+  {
+    "username": "neu_demo_library",
+    "nickname": "谢知微",
+    "historyAlbum": "浑南建设与使用",
+    "imageAlbum": "图书馆两侧",
+    "stories": ["hunnan","hunnan-start","future-technology"],
+    "photos": ["image-hunnan-library-west","image-hunnan-library-south"],
+    "explored": ["image-hunnan-wide","image-hunnan-survey","image-neu-autumn"],
+    "notes": [
+      {"slug":"image-hunnan-library-west","body":"树影把注意力引向图书馆旁边的路。和南侧夕照那张放一起，两张都是秋天，感觉却差得挺远。","status":"APPROVED"},
+      {"slug":"image-hunnan-library-south","body":"北方秋天傍晚的光很容易认出来。这张我想留在收藏夹里，下次和西侧机位一道看。","status":"APPROVED"},
+      {"slug":"hunnan","body":"我想根据影像把图书馆、校门和远景拼成一条散步路线。还要再找一下几个拍摄点之间的位置。","status":"PENDING"}
+    ]
+  },
+  {
+    "username": "neu_demo_control",
+    "nickname": "丁明澈",
+    "historyAlbum": "自动化学科发展",
+    "imageAlbum": "教学与研究影像",
+    "stories": ["automation-start","industrial-control","chai-tiayou"],
+    "photos": ["image-software-group8","image-nanhu-metallurgy"],
+    "explored": ["computer-demo","rolling","industry-era"],
+    "notes": [
+      {"slug":"automation-start","body":"最先吸引我的是专业最初的名字。翻到工业自动化的后续资料，再回来读开办这件事，课程与工业需求的联系更容易看出来。","status":"APPROVED"},
+      {"slug":"industrial-control","body":"我想知道这个学科是怎么把实验与工业过程接起来的。从专业开办读到工业自动化，再回去看轧制，几条线索能连起来。","status":"APPROVED"},
+      {"slug":"chai-tiayou","body":"看完人物档案后，又顺着关联回到学科条目。技术发展放在人的求学和工作经历里，比只看成果名称具体。","status":"APPROVED"}
+    ]
+  },
+  {
+    "username": "neu_demo_alloy",
+    "nickname": "乔望舒",
+    "historyAlbum": "铝电解和冶金教学",
+    "imageAlbum": "冶金学馆旧影",
+    "stories": ["aluminum","qiu-zhuxian","industrial-control"],
+    "photos": ["image-nanhu-metallurgy","image-nanhu-builders"],
+    "explored": ["rolling","steel-specimen"],
+    "notes": [
+      {"slug":"aluminum","body":"我读得最慢的是研究怎么进入教学这一段。人物和成果分开写挺便于查，我可以先跳去看邱竹贤再读回来。","status":"APPROVED"},
+      {"slug":"qiu-zhuxian","body":"我对冶金知道得不多。先读人物在学校做什么，再打开铝电解专题，遇到专业名词也有线索可追。","status":"APPROVED"},
+      {"slug":"image-nanhu-metallurgy","body":"看过学科页后才特意找来这张冶金学馆。留一张建筑影像在收藏夹里，之后复习时容易想起读到哪里。","status":"APPROVED"}
+    ]
+  },
+  {
+    "username": "neu_demo_rolling",
+    "nickname": "赵云舟",
+    "historyAlbum": "轧制和钢铁生产",
+    "imageAlbum": "工科校园记录",
+    "stories": ["lang","rolling","steel-industrial","steel-specimen"],
+    "photos": ["image-nanhu-metallurgy","image-nanhu-build"],
+    "explored": ["wang-guodong","industrial-control"],
+    "notes": [
+      {"slug":"lang","body":"顺着人物档案读到轧制后，我才发现自己对这个工序只有模糊印象。现在把两篇放在一个收藏夹里，方便回去对照。","status":"APPROVED"},
+      {"slug":"rolling","body":"读完再去看工业自动化页面，觉得把生产过程和控制问题分成两条线理解更顺。需要回头再看一次术语。","status":"APPROVED"},
+      {"slug":"steel-industrial","body":"我想再看看哪一段在讲实验样品、哪一段在讲生产验证。现阶段先把两页和相关人物存好。","status":"PENDING"}
+    ]
+  },
+  {
+    "username": "neu_demo_network",
+    "nickname": "梁云茜",
+    "historyAlbum": "计算机团队和产业合作",
+    "imageAlbum": "早期机房旧照",
+    "stories": ["liu-jiren","neusoft-start","computer-demo"],
+    "photos": ["image-software-group8","image-hunnan-wide"],
+    "explored": ["industrial-control","future-technology"],
+    "notes": [
+      {"slug":"liu-jiren","body":"从人物页进入研究室的故事，才看清个人经历和团队的研究、合作各自是怎么往前走的。","status":"APPROVED"},
+      {"slug":"image-software-group8","body":"我从大图返回档案页看了出处。像这样的实验室合照，配上当时的机构名称与背景，后来再找就方便得多。","status":"APPROVED"},
+      {"slug":"neusoft-start","body":"先读计算机样机，再读产业合作，中间跨过好几段发展。把两篇按年代放进收藏夹以后，回读时更有方向。","status":"APPROVED"}
+    ]
+  },
+  {
+    "username": "neu_demo_century",
+    "nickname": "袁景然",
+    "historyAlbum": "从建校到百年校庆",
+    "imageAlbum": "庆典与建校照片",
+    "stories": ["centenary","first-class","founding"],
+    "photos": ["image-foundation","image-hunnan-wide"],
+    "explored": ["new-era","hunnan-start","rename"],
+    "notes": [
+      {"slug":"centenary","body":"会场照和首页的奠基照隔了一百年，连着看很有意思。我从这里跳回创校条目，又重新看了一遍时间轴。","status":"APPROVED"},
+      {"slug":"first-class","body":"我主要想把这个节点和校区启用、百年校庆的年份对一对。按事件翻比在一篇介绍里找数字快。","status":"APPROVED"},
+      {"slug":"founding","body":"建校这条值得在刚进馆的时候先读一遍，走完一圈再读，又能对上前面见过的地点和人物。","status":"APPROVED"}
+    ]
+  },
+  {
+    "username": "neu_demo_newstudy",
+    "nickname": "戚昕怡",
+    "historyAlbum": "新校区与新学科",
+    "imageAlbum": "浑南建设照片",
+    "stories": ["future-technology","hunnan-start","hunnan"],
+    "photos": ["image-hunnan-survey","image-hunnan-foundation"],
+    "explored": ["first-class","image-hunnan-library-south"],
+    "notes": [
+      {"slug":"future-technology","body":"我从校区沿革进到这条，原本只想看建筑，后来多开了几个教学和学科条目。收藏夹刚好可以把这部分留给下一次。","status":"APPROVED"},
+      {"slug":"hunnan-start","body":"原来开工、投入使用和后来建设是几件事。在年表里看时间，再回照片页看现场，变化顺序比较清楚。","status":"APPROVED"},
+      {"slug":"image-hunnan-survey","body":"想把踏勘现场与落成后的远景再比一下，看看照片里能不能认出同一处地形。先把图和出处一起存下。","status":"PENDING"}
+    ]
+  },
+  {
+    "username": "neu_demo_runner",
+    "nickname": "方嘉树",
+    "historyAlbum": "刘长春与奥运经历",
+    "imageAlbum": "校史照片两帧",
+    "stories": ["liu-changchun","olympics","olympic-case"],
+    "photos": ["image-beiling-gate-1925","image-foundation"],
+    "explored": ["origin-era","zhang-president","centenary"],
+    "notes": [
+      {"slug":"liu-changchun","body":"先读人物再看出行年表，我更容易理解参赛是怎么一步步成行的。参赛手提箱那页也可以顺手打开。","status":"APPROVED"},
+      {"slug":"olympics","body":"记住了到美国参加比赛这件事，却从没认真想过交通和旅程。读到具体的时间顺序后，我对这段经历有了新印象。","status":"APPROVED"},
+      {"slug":"olympic-case","body":"看数字展品的时候，我喜欢先找来历再看形状。这件刚好能和人、事各连一页，回去看也方便。","status":"APPROVED"}
+    ]
+  },
+  {
+    "username": "neu_demo_oldcity",
+    "nickname": "姜文心",
+    "historyAlbum": "沈阳校址笔记",
+    "imageAlbum": "两座校门",
+    "stories": ["beiling","dananguan","nanhu"],
+    "photos": ["image-beiling-gate-1925","image-past-present-gate","image-nanhu-old-gate"],
+    "explored": ["beiling-start","image-foundation"],
+    "notes": [
+      {"slug":"beiling","body":"这里写的是北陵旧址，我先把它和大南关开课的位置分开记。两处史料各有自己的时间线，很适合对照着读。","status":"APPROVED"},
+      {"slug":"image-beiling-gate-1925","body":"放大之后才看到门柱旁边的细节，我把它与南湖老校门也分别保存了。不同地点的门很容易被记成同一张。","status":"APPROVED"},
+      {"slug":"image-past-present-gate","body":"两张照片的拍摄位置有差别。我先按图注记下地点，之后想找一张更接近同机位的照片来对照。","status":"PENDING"}
+    ]
+  }
+]

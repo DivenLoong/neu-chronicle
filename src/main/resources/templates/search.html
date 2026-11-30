@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head}"></head>
+<body><header th:replace="~{fragments :: header}"></header><main id="main">
+<section class="page-banner"><div class="shell"><h1>检索展馆</h1><p>查找人物、事件、展品、影像和文章正文。</p></div></section>
+<div class="shell section"><form class="filter search-form" action="/search" role="search"><label>关键词<input type="search" name="q" maxlength="80" placeholder="例如：三台、1923、轧制" th:value="${q}" required></label>
+<label>内容类型<select name="kind"><option value="">全部</option><option th:each="k : ${kinds}" th:value="${k.key}" th:selected="${kind == k.key}" th:text="${k.value}"></option></select></label><button class="button" type="submit">检索</button></form>
+<p class="empty" th:if="${q.isBlank()}">也可以从 <a href="/story/founding">1923 年建校</a>、<a href="/story/liang">梁思成</a> 或 <a href="/archive">影像档案</a> 读起。</p>
+<p class="empty" th:if="${!q.isBlank() and items.isEmpty()}">没有找到匹配的档案。请换一个关键词或选择全部类型。</p>
+<p class="result-count" th:unless="${items.isEmpty()}" th:text="${items.size() == 120 ? '显示前 120 项结果，可按类型缩小范围。' : items.size()+' 项结果'}"></p>
+<div class="result-list"><article th:each="r : ${items}"><div><p class="catalog-label" th:text="${kinds[r.kind]+' / '+r.date_label}"></p><h2><a th:href="@{/story/{slug}(slug=${r.slug})}" th:text="${r.title}"></a></h2><p th:text="${#strings.abbreviate(r.body,160)}"></p></div><img th:if="${r.thumbnail != null}" th:src="@{/media/{name}(name=${r.thumbnail})}" alt="" loading="lazy"></article></div></div>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

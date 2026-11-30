@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head}"></head>
+<body><header th:replace="~{fragments :: header}"></header><main id="main"><div class="shell section">
+<p class="eyebrow" th:text="${status}"></p><h1 th:text="${status == 404 ? '这份档案暂不可见' : (status == 403 ? '这个操作需要相应权限' : '请求暂时无法完成')}"></h1>
+<p><a class="button" href="/">返回展馆首页</a></p></div></main><footer th:replace="~{fragments :: footer}"></footer></body></html>

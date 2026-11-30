@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head}"></head>
+<body><header th:replace="~{fragments :: header}"></header><main id="main">
+<section class="page-banner"><div class="shell"><h1>数字展厅</h1><p>从早期校舍到实验室，从流亡办学到百年重逢，选择一个主题开始参观。</p></div></section>
+<div class="shell section exhibition-catalog">
+<article th:each="h,n : ${items}"><a class="exhibition-cover" th:href="@{/story/{slug}(slug=${h.slug})}"><img th:if="${h.thumbnail != null}" th:src="@{/media/{name}(name=${h.thumbnail})}" th:alt="${h.media_title}" loading="lazy"></a><div><p class="catalog-label" th:text="${'展厅 '+#numbers.formatInteger(n.count,2)+' / '+h.date_label}"></p><h2 th:text="${h.title}"></h2><p th:text="${h.body}"></p><a class="text-link" th:href="@{/story/{slug}(slug=${h.slug})}">进入展厅 <span aria-hidden="true">↗</span></a></div></article>
+</div></main><footer th:replace="~{fragments :: footer}"></footer></body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head}"></head>
+<body class="campus-page"><header th:replace="~{fragments :: header}"></header><main id="main">
+<section class="campus-hero"><img src="/media/hunnan-wide.webp" width="1080" height="720" alt="东北大学浑南校区建筑群" fetchpriority="high"><div class="shell"><p class="catalog-label"><i></i> 校园光影</p><h1>四季东大</h1><p>两座校园，四个季节。沿着校门、学馆和树影，看东大的今日与往昔。</p><a class="button light" href="#campus-gallery">浏览校园影像</a></div></section>
+<section class="shell section comparison-section"><div class="section-line"><div><p class="catalog-label"><i></i> 今昔对照</p><h2>从南湖校门望进去</h2></div><a class="text-link" href="/story/nanhu">南湖校区沿革</a></div>
+<p>拖动分隔线或用方向键调整。两张照片都取景于南湖校门，拍摄位置和天气不同。</p>
+<figure class="comparison"><div class="comparison-view">
+  <img src="/media/south-entry.webp" alt="今日的南湖校门，路面开阔，两侧可见现代建筑" width="1037" height="583" loading="lazy">
+  <img src="/media/nanhu-old-gate.webp" alt="东北工学院时期的南湖校门，石柱之间可见旧道路" width="549" height="374" loading="lazy">
+  <span class="compare-old">东北工学院时期</span><span class="compare-new">今日南湖</span><span class="compare-divider" aria-hidden="true"><b>↔</b></span>
+  <input type="range" min="0" max="100" value="50" aria-label="旧照显示比例" data-compare>
+</div><figcaption><a href="/story/image-nanhu-old-gate">旧照：东北大学新闻网</a><a href="/story/image-south-entry">现照：东北大学校园号</a></figcaption></figure>
+</section>
+<section id="campus-gallery" class="shell section campus-gallery"><div class="section-line"><h2>校园影像册</h2><a class="text-link" href="/archive">所有影像</a></div>
+<form class="filter" action="/campus#campus-gallery"><label>校区<select name="site"><option value="">全部校区</option><option th:each="s : ${sites}" th:value="${s.id}" th:selected="${site == s.id}" th:text="${s.label}"></option></select></label><label>季节<select name="season"><option value="">全部季节</option><option th:each="s : ${seasons}" th:value="${s.id}" th:selected="${season == s.id}" th:text="${s.label}"></option></select></label><button class="button" type="submit">查看影像</button><a href="/campus#campus-gallery">重置</a></form>
+<p class="empty" th:if="${items.isEmpty()}">这个校区和季节暂时没有可核实的照片，试试其他筛选。</p>
+<div th:replace="~{fragments :: photoWall(${items})}"></div><dialog th:replace="~{fragments :: lightbox}"></dialog></section>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>
